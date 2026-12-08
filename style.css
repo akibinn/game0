@@ -5,52 +5,140 @@
 
 body {
   margin: 0;
-  padding: 20px;
-  background: #17152c;
+  min-height: 100vh;
+  background: #151629;
   color: white;
   font-family: monospace;
-  text-align: center;
+  padding: 25px 12px;
 }
 
-.game-container {
+.game-wrapper {
   width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
+  max-width: 900px;
+  margin: auto;
 }
 
-h1 {
-  color: #ffd166;
-  text-shadow: 3px 3px #9b4dca;
+.header {
+  text-align: center;
+  margin-bottom: 18px;
 }
 
-.status {
+.logo {
+  font-size: clamp(25px, 5vw, 42px);
+  font-weight: bold;
+  color: #ffd66b;
+  text-shadow: 4px 4px #743e9c;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: #aaa9d5;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.hud {
   display: flex;
   justify-content: space-around;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px;
+  gap: 12px;
+  padding: 14px;
   margin-bottom: 10px;
-  background: #302b50;
-  border: 3px solid #8171b5;
+  background: #292945;
+  border: 3px solid #7773aa;
+  border-radius: 8px;
   font-size: 14px;
+  font-weight: bold;
+}
+
+.canvas-wrap {
+  position: relative;
+  border: 5px solid #e9bd64;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #78b9d5;
+  box-shadow: 0 10px 35px #0008;
 }
 
 canvas {
   display: block;
   width: 100%;
   height: auto;
-  background: #78b9d5;
-  border: 4px solid #ffd166;
   image-rendering: pixelated;
 }
 
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: #101326d9;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  color: #ffd66b;
+  font-size: clamp(24px, 6vw, 46px);
+  text-shadow: 4px 4px #843c9b;
+}
+
+.overlay p {
+  color: #fff;
+  line-height: 1.8;
+}
+
+button {
+  background: #e9a83e;
+  color: #21162b;
+  border: 3px solid #fff0ad;
+  padding: 13px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: monospace;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #ffe18a;
+  transform: scale(1.04);
+}
+
 .controls {
-  color: #d9d3ff;
-  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 15px;
+  color: #d4d1ff;
+  font-size: 12px;
 }
 
 #message {
-  color: #ffd166;
-  font-size: 16px;
-  min-height: 24px;
+  text-align: center;
+  color: #ffd66b;
+  min-height: 25px;
+  margin-top: 15px;
+}
+
+@media (max-width: 550px) {
+  body {
+    padding: 10px 5px;
+  }
+
+  .hud {
+    font-size: 11px;
+    padding: 10px 4px;
+  }
+
+  .controls {
+    font-size: 10px;
+  }
 }
