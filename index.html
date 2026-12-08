@@ -4,27 +4,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIXEL QUEST</title>
+  <title>KNIGHT QUEST</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-container">
-    <h1>⚔ PIXEL QUEST</h1>
 
-    <div class="status">
-      <span id="level">LEVEL 1</span>
-      <span id="hp">HP 100/100</span>
-      <span id="xp">EXP 0/30</span>
-      <span id="weapon">武器：木の剣</span>
+  <div class="game-wrapper">
+    <header class="header">
+      <div class="logo">⚔ KNIGHT QUEST</div>
+      <div class="subtitle">THE LEGEND OF THE KNIGHT</div>
+    </header>
+
+    <section class="hud">
+      <div>WORLD <span id="world">1-1</span></div>
+      <div>❤️ HP <span id="hp">100</span></div>
+      <div>🪙 COIN <span id="coins">0</span></div>
+      <div>⭐ SCORE <span id="score">0</span></div>
+    </section>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="800" height="450"></canvas>
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">KNIGHT QUEST</h1>
+        <p id="overlay-text">伝説の騎士となり、魔王を倒せ！</p>
+        <button id="start-button">冒険を始める</button>
+      </div>
     </div>
 
-    <canvas id="game" width="800" height="450"></canvas>
+    <div class="controls">
+      <span>← → / A D：移動</span>
+      <span>SPACE / W：ジャンプ</span>
+      <span>J：剣で攻撃</span>
+      <span>R：やり直す</span>
+    </div>
 
-    <p class="controls">
-      ← →：移動　 SPACE：ジャンプ　 J：攻撃
-    </p>
-    <p id="message">冒険を始めよう！</p>
-  </main>
+    <p id="message">王国を救う冒険が始まる！</p>
+  </div>
 
   <script src="script.js"></script>
 </body>
